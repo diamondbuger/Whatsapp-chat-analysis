@@ -1,0 +1,22 @@
+10️⃣ Does your project understand conversation flow or replies?
+Correct Answer (IMPORTANT):
+“No, the current design treats messages as independent events. It focuses on frequency and temporal analysis. Conversation flow or reply detection would require additional logic like response-time modeling.”
+11️⃣ Can your project scale to very large chats?
+Answer:
+“Yes, because the analysis is vectorized using Pandas and I can further optimize it using caching in Streamlit. Since the processing is stateless, it scales linearly with message count.”Performance optimization (mention this)
+“For large chats, I can cache the preprocessing and analysis results using Streamlit’s caching so repeated UI interactions don’t recompute everything.”
+12️⃣ What is the time complexity of your analysis?
+Answer:
+“Parsing and word counting are linear, O(n), where n is the number of messages or tokens. Aggregations use Pandas groupby operations which are optimized internally.”
+13️⃣ What was the hardest part of the project?
+Best Answer:
+“Handling real-world inconsistencies like multiline messages, mixed timestamp formats, and corrupted inputs. Designing the parser to fail gracefully was more challenging than building visualizations.”
+14️⃣ How would you improve this project further?
+Answer:
+“I would add response-time analysis, sentiment detection, and conversation burst detection. I’d also modularize the preprocessing layer further and add automated unit tests.”
+
+Why didn’t you use NLP libraries like spaCy?”
+
+Answer:
+
+“The goal was lightweight analytics and transparency. I intentionally used simpler tokenization so the logic remains understandable and efficient. NLP libraries would be useful for advanced features like sentiment or topic modeling.”

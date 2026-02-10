@@ -71,10 +71,17 @@ if not uploaded_file:
 if uploaded_file is not None:
     bytes_data = uploaded_file.getvalue()
     data = bytes_data.decode("utf-8")
-    df = preprocessor.preprocess(data)
-
+    # df = preprocessor.preprocess(data)
+    try:
+        df = preprocessor.preprocess(data)
+    except Exception as e:
+        st.error(str(e))
+        st.stop()
     user_list = df['user'].unique().tolist()
-    user_list.remove('group_notification')
+    if 'System_message' in user_list:
+     user_list.remove('System_message')
+
+    # user_list.remove('System_message')
     user_list.sort()
     user_list.insert(0, "Overall")
 
@@ -172,7 +179,7 @@ if uploaded_file is not None:
         styled_heading("Weekly Activity Map", "blue")
         user_heatmap = helper.activity_heatmap(selected_user, df)
         fig, ax = plt.subplots()
-        sns.heatmap(user_heatmap, ax=ax)
+        sns.heatmap(user_heatmap, ax=ax, cmap="Greens",vmin=0,vmax=user_heatmap.values.max())
         st.pyplot(fig)
 
         # --- Monthly Timeline ---

@@ -3,6 +3,7 @@ from wordcloud import WordCloud
 import pandas as pd
 from collections import Counter
 import emoji
+import re
 
 extract = URLExtract()
 
@@ -16,8 +17,12 @@ def fetch_stats(selected_user,df):
 
     # fetch the total number of words
     words = []
+    # for message in df['message']:
+    #     words.extend(message.split())
     for message in df['message']:
-        words.extend(message.split())
+       words.extend(re.findall(r'\b\w+\b', message.lower()))
+
+        # words = " ".join(df['message']).split()
 
     # fetch number of media messages
     num_media_messages = df[df['message'] == '<Media omitted>\n'].shape[0]
@@ -39,11 +44,13 @@ def create_wordcloud(selected_user,df):
 
     f = open('stop_hinglish.txt', 'r')
     stop_words = f.read()
+    # with open('stop_hinglish.txt', 'r') as f:
+    # stop_words = set(f.read().split())
 
     if selected_user != 'Overall':
         df = df[df['user'] == selected_user]
 
-    temp = df[df['user'] != 'group_notification']
+    temp = df[df['user'] != 'System_message']
     temp = temp[temp['message'] != '<Media omitted>\n']
 
     def remove_stop_words(message):
@@ -54,9 +61,11 @@ def create_wordcloud(selected_user,df):
         return " ".join(y)
 
     wc = WordCloud(width=500,height=500,min_font_size=10,background_color='white')
+    # temp = temp.copy()
     temp['message'] = temp['message'].apply(remove_stop_words)
     df_wc = wc.generate(temp['message'].str.cat(sep=" "))
     return df_wc
+
 
 def most_common_words(selected_user,df):
 
@@ -66,7 +75,7 @@ def most_common_words(selected_user,df):
     if selected_user != 'Overall':
         df = df[df['user'] == selected_user]
 
-    temp = df[df['user'] != 'group_notification']
+    temp = df[df['user'] != 'System_message']
     temp = temp[temp['message'] != '<Media omitted>\n']
 
     words = []
@@ -87,7 +96,7 @@ def emoji_helper(selected_user, df):
     for message in df['message']:
         emojis.extend([c for c in message if emoji.is_emoji(c)])  # ✅ correct method
 
-    emoji_df = pd.DataFrame(Counter(emojis).most_common(), columns=['Emoji', 'Count'])
+    emoji_df = pd.DataFrame(Counter(emojis).most_common(10), columns=['Emoji', 'Count'])
 
     return emoji_df
 

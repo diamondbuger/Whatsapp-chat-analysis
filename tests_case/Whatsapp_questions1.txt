@@ -1,0 +1,25 @@
+1️⃣ What problem does your project solve?
+Answer:
+“WhatsApp chat exports are raw text and not directly analyzable. My project converts this unstructured data into structured insights by parsing messages, extracting time-based features, and visualizing user behavior through an interactive dashboard.”
+2️⃣ How do you separate messages in the chat file?
+Answer:
+“I use regular expressions to detect WhatsApp timestamps. Each timestamp marks the start of a new message, so I split the raw text based on these patterns. This ensures that even multi-line messages remain part of the same message.”
+3️⃣ How do you handle multiple users?
+Answer:
+“Each parsed message is stored as one row in a DataFrame with a user column. Filtering by user is simply a DataFrame operation, which keeps the logic clean and scalable.”
+HOW YOUR PROGRAM STRUCTURES DATA (once)
+
+                       From preprocessor.py, every message becomes:
+                       date	   user	message	   day_name        hour          period
+4️⃣ How is time used in your analysis?
+Answer:
+“Time is treated as metadata. I extract hour, day, month, and time periods from the timestamp and use them later for grouping and visualizations like heatmaps and timelines, without affecting message integrity.”
+5️⃣ How do you count words and emojis?
+Answer:
+“Words are tokenized from the message text and counted using Python’s Counter, which internally uses a hash map for efficient frequency counting. Emojis are detected using Unicode-aware emoji libraries.”
+6️⃣ How does your program handle multi-line messages?
+Answer:
+“WhatsApp exports multi-line messages without repeating timestamps. Since my splitting logic is timestamp-based, all lines until the next timestamp are treated as a single message.”
+7️⃣ How do you handle incorrect or corrupted data?
+Answer:
+“I created failure test cases such as mixed time formats, missing timestamps, and invalid encodings. The preprocessing layer validates input consistency and raises meaningful errors instead of silently failing.”
